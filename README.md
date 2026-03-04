@@ -1,6 +1,15 @@
-# Welcome to your Expo app 👋
+# MealBridge
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native Expo app connecting **Restaurants** (donors) and **NGOs** (recipients). Restaurants submit food listings; NGOs browse, claim, and view details. Uses Firebase Auth and Firestore, with React Navigation stack and Expo Go–compatible setup.
+
+## Features
+
+- **Restaurant**: Sign up, submit food (name, quantity, ingredients, expiry, location, **priority**), view own listings. Expiry can be a date and is stored as a Firestore Timestamp for sorting.
+- **NGO**: Browse available (unclaimed) foods with **filters** (All, Urgent, High, Expiring soon), **search** by name/ingredients/location, **priority-based sort** (urgent → high → normal, then by expiry). **My collections** lists all claimed foods. Pull-to-refresh on lists.
+- **Priority**: Restaurants set collection priority (Urgent / High / Normal); NGOs see badges and can filter/sort by it.
+- **Auth**: Email/password via Firebase; user type (Restaurant/NGO) stored in Firestore. Users without a profile (e.g. legacy accounts) are prompted to complete profile (choose role) once.
+- **Screens**: Home, Login, Signup, FoodForm, FoodList, FoodDetails, **MyCollections**, **ProfileComplete** (when needed).
+- **UI**: Shared theme (warm palette, typography, spacing), reusable `Button` and `FoodCard`, icons (Ionicons), consistent cards and forms.
 
 ## Get started
 
@@ -10,30 +19,22 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npm install
    ```
 
-2. Start the app
+2. Configure Firebase (optional if you use the existing config)
+
+   - Ensure `firebaseConfig.js` has your Firebase project credentials.
+   - In Firebase Console: enable Email/Password sign-in and create a Firestore database.
+
+3. Firestore indexes
+
+   - The app uses composite indexes on the `foods` collection. Deploy with `firebase deploy --only firestore:indexes` (see `firestore.indexes.json`), or when you first run the app Firestore may log an error with a **link to create the index**—open it in a browser to create. Indexes: `claimedBy` + `createdAt`; `submittedBy` + `createdAt`; `claimedBy` + `claimedAt`.
+
+4. Start the app
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+   Then open in **Expo Go** (or Android/iOS simulator). The app entry is `App.js` with React Navigation stack (no file-based routing).
 
 ## Learn more
 
